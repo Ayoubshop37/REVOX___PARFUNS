@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camping Winxo Tiznit</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 18px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #2e7d32;
+    }
+
+    .price {
+      font-size: 32px;
+      color: #e53935;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .reserve {
+      background: #2e7d32;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    form {
+      max-width: 500px;
+      margin: auto;
+      display: grid;
+      gap: 15px;
+    }
+
+    input, button {
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    input {
+      border: 1px solid #ccc;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: bold;
+      color: white;
+    }
+
+    .btn-wa {
+      background: #25d366;
+    }
+
+    .btn-gmail {
+      background: #d93025;
+    }
+
+    footer {
+      background: #222;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Camping Winxo Tiznit</h1>
+  <p>Route d’Agadir – Camping calme, sécurisé et proche de la nature</p>
+</header>
+
+<section class="container">
+  <div class="info">
+
+    <div class="card">
+      <h3>📍 Localisation</h3>
+      <p>Camping Winxo, Route d’Agadir, à 10 minutes de Tiznit.</p>
+    </div>
+
+    <div class="card">
+      <h3>🏕️ Services</h3>
+      <p>Eau, toilettes, sécurité 24h/24, espace pour tentes et camping-cars.</p>
+    </div>
+
+    <div class="card">
+      <h3>💰 Prix</h3>
+      <p class="price">50DH+20DH SERVICE DH / nuit</p>
+      <p style="text-align:center;">
+        📲 WhatsApp : <strong>+212 611 146 879</strong><br>
+        Contact : <strong>M. Brahim Achguri</strong>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="reserve">
+  <h2>Réserver une place</h2>
+  <p>Remplissez le formulaire ci-dessous pour réserver votre place</p>
+
+  <form>
+    <input type="text" id="nom" placeholder="Nom complet" required>
+    <input type="tel" id="tel" placeholder="Téléphone" required>
+    <input type="date" id="date" required>
+    <input type="number" id="personnes" placeholder="Nombre de personnes" required>
+
+    <button type="button" class="btn-wa" onclick="sendWhatsApp()">
+      📲 Réserver via WhatsApp
+    </button>
+
+    <button type="button" class="btn-gmail" onclick="sendGmail()">
+      📧 Réserver via Gmail
+    </button>
+  </form>
+</section>
+
+<footer>
+  © 2026 Camping Winxo Tiznit – Route d’Agadir
+</footer>
+
+<script>
+  function getMessage() {
+    const nom = document.getElementById("nom").value;
+    const tel = document.getElementById("tel").value;
+    const date = document.getElementById("date").value;
+    const personnes = document.getElementById("personnes").value;
+
+    return (
+      "Bonjour, je souhaite réserver une place au Camping Winxo Tiznit.\n\n" +
+      "Nom : " + nom + "\n" +
+      "Téléphone : " + tel + "\n" +
+      "Date : " + date + "\n" +
+      "Nombre de personnes : " + personnes
+    );
+  }
+
+  function sendWhatsApp() {
+    const message = encodeURIComponent(getMessage());
+    window.open("https://wa.me/212611146879?text=" + message, "_blank");
+  }
+
+  function sendGmail() {
+    const subject = encodeURIComponent("Réservation – Camping Winxo Tiznit");
+    const body = encodeURIComponent(getMessage());
+    window.open(
+      "https://mail.google.com/mail/?view=cm&fs=1&to=ayoubachgur9i@gmail.com&su=" +
+      subject + "&body=" + body,
+      "_blank"
+    );
+  }
+</script>
+
+</body>
+</html>
